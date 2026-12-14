@@ -52,6 +52,9 @@ input:focus-visible+.box{outline:3px solid var(--c);outline-offset:3px}
 .focus p{margin:0;padding:12px 10px 4px;display:flex;align-items:center;gap:8px;font:700 14px/1 Inter,system-ui,sans-serif;color:var(--c)}
 .focus p svg{width:16px;height:16px}
 .focus .name{font-size:17px}
+.grp{padding:14px 12px 4px;font:700 13px/1.2 Inter,system-ui,sans-serif;color:var(--c);display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--c) 25%,transparent)}
+.grp:first-child{padding-top:4px}
 .key{display:flex;gap:14px;margin:0 12px 10px 64px;color:var(--soft);font-size:13px;flex-wrap:wrap}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -120,8 +123,20 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
       ['Take acting classes', '', ''],
       ['Write a script', '1', 'big'],
     ]],
-    ['Reading', '#f5e1b8', 'book', 'Almost a book a month', [
-      ['Read books', '10', 'big'],
+    // The 4th item names a sub-group; goals in the same group sit together under a small heading.
+    ['Reading', '#f5e1b8', 'book', '12 books, one a month', [
+      ['The Dark Forest', 'Book 2', '', 'The Three-Body Problem'],
+      ["Death's End", 'Book 3', '', 'The Three-Body Problem'],
+      ['Crime and Punishment', 'Dostoevsky', '', 'Page Publications'],
+      ['Edgar Allan Poe stories', 'Poe', '', 'Page Publications'],
+      ['The Art of War & other Eastern classics', 'Sun Tzu +', '', 'Page Publications'],
+      ['The Essential H.P. Lovecraft', 'Lovecraft', '', 'Page Publications'],
+      ['Sherlock Holmes', 'Conan Doyle', '', 'Page Publications'],
+      ['Volume 1', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
+      ['Volume 2', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
+      ['Volume 3', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
+      ['Volume 4', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
+      ['Volume 5', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
     ]],
     ['Content', '#a3e635', 'play', 'Short ones and long ones', [
       ['Short videos', '30', 'big'],
@@ -151,9 +166,10 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
   document.getElementById('bar').innerHTML = areas.map(([a, c, , , g]) =>
     `<a href="#${slug(a)}" style="--c:${c};flex:${g.length}" title="${esc(a)}"><i></i></a>`).join('');
 
-  const items = (area, goals) => goals.map(([g, t, kind]) => {
-    const id = slug(area) + '--' + slug(g);
-    return `<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${tag(t, kind)}</label></li>`;
+  const items = (area, goals) => goals.map(([g, t, kind, grp], i) => {
+    const id = slug(area) + '--' + (grp ? slug(grp) + '--' : '') + slug(g);
+    const head = grp && grp !== (goals[i - 1] || [])[3] ? `<li class="grp">${esc(grp)}</li>` : '';
+    return `${head}<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${tag(t, kind)}</label></li>`;
   }).join('');
 
   document.getElementById('list').innerHTML = areas.map(([area, c, icon, line, goals]) => `
