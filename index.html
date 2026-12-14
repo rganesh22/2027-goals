@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 goals</title>
+<meta name="claude:search" content="A plain one-page list of personal goals for 2027, grouped by area: languages, fitness, career, music, acting, reading, content and community. Each goal is a short line with its target. It reads like a clean printed checklist or a resolutions list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#4a6b78,#9fc3d1);--line:light-dark(#c6e3ec,#1a4a5c);--accent:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+h1{font:500 clamp(36px,7vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 36px}
+.sub b{color:var(--accent);font-weight:600}
+section{background:var(--card);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+h2{font:500 20px/1.2 "Space Grotesk",system-ui,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}
+h2 span{color:var(--soft);font:400 14px/1.4 Inter,system-ui,sans-serif;padding-top:4px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li em{font-style:normal;color:var(--soft);text-align:end;flex:none;max-width:50%}
+</style>
+</head>
+<body>
+<main>
+  <h1>2027 goals</h1>
+  <p class="sub" id="sub"><b>31 goals</b> across 8 areas</p>
+  <div id="list"></div>
+</main>
+<script>
+{
+  const areas = [
+    ['Languages', [
+      ['French', 'B1'],
+      ['Spanish', 'B1'],
+      ['Portuguese', 'B1'],
+      ['Welsh', 'B1'],
+      ['Hindi', 'B1'],
+      ['Urdu', 'B1'],
+      ['Tamil', 'B1'],
+      ['Telugu', 'B1'],
+      ['Kannada', 'B1'],
+      ['Malayalam', 'B1'],
+      ['Persian', 'A2'],
+      ['Mandarin', 'A2'],
+      ['Vietnamese', 'A2'],
+    ]],
+    ['Fitness, martial arts and kitchen', [
+      ['Body fat', '12%'],
+      ['Bench press', '225 lb 1RM'],
+      ['Run a half marathon', '13.1 mi'],
+      ['Martial arts classes', 'Every week'],
+      ['Vegan cooking rotation', '15 meals'],
+    ]],
+    ['Career', [
+      ['ML interview prep', ''],
+      ['Ship an app', '1'],
+      ['Ship a game', '1'],
+    ]],
+    ['Music', [
+      ['Release an EP', '6 songs'],
+      ['Learn barre chords', ''],
+      ['Play live events', '10'],
+    ]],
+    ['Acting', [
+      ['Take acting classes', ''],
+      ['Write a script', '1'],
+    ]],
+    ['Reading', [
+      ['Read books', '10'],
+    ]],
+    ['Content', [
+      ['Short videos', '30'],
+      ['Long videos', '10'],
+    ]],
+    ['Community', [
+      ['Community event', 'Every week (40+)'],
+      ['Service activity', 'Every week (40+)'],
+    ]],
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const total = areas.reduce((n, [, g]) => n + g.length, 0);
+  document.getElementById('sub').innerHTML = `<b>${total} goals</b> across ${areas.length} areas`;
+  document.getElementById('list').innerHTML = areas.map(([name, goals]) => `
+    <section>
+      <h2>${esc(name)} <span>${goals.length}</span></h2>
+      <ul>${goals.map(([g, t]) => `<li><span>${esc(g)}</span><em>${esc(t)}</em></li>`).join('')}</ul>
+    </section>`).join('');
+}
+</script>
+</body>
+</html>
