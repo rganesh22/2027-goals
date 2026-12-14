@@ -4,52 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 goals</title>
-<meta name="claude:search" content="A plain one-page list of personal goals for 2027, grouped by area: languages, fitness, career, music, acting, reading, content and community. Each goal is a short line with its target. It reads like a clean printed checklist or a resolutions list.">
+<meta name="claude:search" content="A one-page checklist of personal goals for 2027, grouped by area: languages, fitness, career, music, acting, reading, content and community. Tick a goal off when it is done and the progress bar fills. Bold dark design with a hot pink accent, like a punchy resolutions checklist.">
+<meta name="theme-color" content="#0b0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#4a6b78,#9fc3d1);--line:light-dark(#c6e3ec,#1a4a5c);--accent:#ff2e7e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0b0b14;--card:#151524;--card2:#1c1c30;--ink:#f4f3ff;--soft:#9a98b8;--line:#25253c;--accent:#ff2e7e;--accent2:#ffb800}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:48px 20px 72px}
-h1{font:500 clamp(36px,7vw,52px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 8px}
-.sub{color:var(--soft);margin:0 0 36px}
-.sub b{color:var(--accent);font-weight:600}
-section{background:var(--card);border-radius:14px;padding:20px 22px;margin-bottom:14px}
-h2{font:500 20px/1.2 "Space Grotesk",system-ui,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}
-h2 span{color:var(--soft);font:400 14px/1.4 Inter,system-ui,sans-serif;padding-top:4px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:820px;margin:0 auto;padding:40px 18px 80px}
+header{position:relative;padding:28px 0 36px}
+.year{font:700 clamp(96px,26vw,200px)/.85 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em;margin:0;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:700 clamp(28px,6vw,44px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:6px 0 22px}
+.prog{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.prog b{font:700 40px/1 "Space Grotesk",system-ui,sans-serif}
+.prog span{color:var(--soft)}
+.bar{height:12px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s ease}
+section{background:var(--card);border-radius:20px;padding:6px 8px 8px;margin-bottom:16px}
+h2{font:700 21px/1.2 "Space Grotesk",system-ui,sans-serif;margin:0;padding:16px 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2 small{font:600 13px/1 Inter,system-ui,sans-serif;color:var(--soft);background:var(--card2);padding:6px 10px;border-radius:99px;flex:none}
+h2 small.all{background:var(--accent);color:#fff}
 ul{list-style:none;margin:0;padding:0}
-li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
-li:first-child{border-top:0}
-li em{font-style:normal;color:var(--soft);text-align:end;flex:none;max-width:50%}
+label{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:52px;border-radius:12px;cursor:pointer;transition:background .15s}
+label:hover{background:var(--card2)}
+input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #4a4868;display:grid;place-items:center;transition:all .2s}
+.box svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:all .2s}
+.name{flex:1;font-weight:600}
+.tag{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--soft);text-align:end;max-width:45%}
+.tag.lvl{color:var(--bg);background:var(--accent2);padding:5px 9px;border-radius:7px}
+input:checked+.box{background:var(--accent);border-color:var(--accent)}
+input:checked+.box svg{opacity:1;transform:scale(1)}
+input:checked~.name{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+input:checked~.tag{opacity:.45}
+input:focus-visible+.box{outline:3px solid var(--accent2);outline-offset:3px}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:28px}
+footer button{font:inherit;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <h1>2027 goals</h1>
-  <p class="sub" id="sub"><b>31 goals</b> across 8 areas</p>
+  <header>
+    <p class="year">2027</p>
+    <h1>The goals.</h1>
+    <div class="prog"><b id="count">0/31</b><span id="pct">done</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </header>
   <div id="list"></div>
+  <footer>Ticks save in this browser. <button id="reset" type="button">Clear all ticks</button></footer>
 </main>
 <script>
 {
   const areas = [
     ['Languages', [
-      ['French', 'B1'],
-      ['Spanish', 'B1'],
-      ['Portuguese', 'B1'],
-      ['Welsh', 'B1'],
-      ['Hindi', 'B1'],
-      ['Urdu', 'B1'],
-      ['Tamil', 'B1'],
-      ['Telugu', 'B1'],
-      ['Kannada', 'B1'],
-      ['Malayalam', 'B1'],
-      ['Persian', 'A2'],
-      ['Mandarin', 'A2'],
-      ['Vietnamese', 'A2'],
+      ['French', 'B1+'], ['Spanish', 'B1+'], ['Portuguese', 'B1+'], ['Welsh', 'B1+'],
+      ['Hindi', 'B1+'], ['Urdu', 'B1+'], ['Tamil', 'B1+'], ['Telugu', 'B1+'],
+      ['Kannada', 'B1+'], ['Malayalam', 'B1+'],
+      ['Persian', 'A2+'], ['Mandarin', 'A2+'], ['Vietnamese', 'A2+'],
     ]],
-    ['Fitness, martial arts and kitchen', [
+    ['Fitness, martial arts & kitchen', [
       ['Body fat', '12%'],
       ['Bench press', '225 lb 1RM'],
       ['Run a half marathon', '13.1 mi'],
@@ -78,18 +93,59 @@ li em{font-style:normal;color:var(--soft);text-align:end;flex:none;max-width:50%
       ['Long videos', '10'],
     ]],
     ['Community', [
-      ['Community event', 'Every week (40+)'],
-      ['Service activity', 'Every week (40+)'],
+      ['Community event', 'Every week · 40+'],
+      ['Service activity', 'Every week · 40+'],
     ]],
   ];
+  const KEY = 'goals-2027-done';
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const total = areas.reduce((n, [, g]) => n + g.length, 0);
-  document.getElementById('sub').innerHTML = `<b>${total} goals</b> across ${areas.length} areas`;
-  document.getElementById('list').innerHTML = areas.map(([name, goals]) => `
-    <section>
-      <h2>${esc(name)} <span>${goals.length}</span></h2>
-      <ul>${goals.map(([g, t]) => `<li><span>${esc(g)}</span><em>${esc(t)}</em></li>`).join('')}</ul>
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  const tick = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+  document.getElementById('list').innerHTML = areas.map(([area, goals]) => `
+    <section data-area="${slug(area)}">
+      <h2>${esc(area)} <small></small></h2>
+      <ul>${goals.map(([g, t]) => {
+        const id = slug(area) + '--' + slug(g);
+        const lvl = /^[AB]\d\+?$/.test(t);
+        return `<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${t ? `<span class="tag${lvl ? ' lvl' : ''}">${esc(t)}</span>` : ''}</label></li>`;
+      }).join('')}</ul>
     </section>`).join('');
+
+  const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+  const render = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById('count').textContent = `${n}/${boxes.length}`;
+    document.getElementById('pct').textContent = n === boxes.length ? 'all done. Legend.' : `done · ${Math.round(n / boxes.length * 100)}%`;
+    document.getElementById('fill').style.width = (n / boxes.length * 100) + '%';
+    for (const s of document.querySelectorAll('section')) {
+      const bs = [...s.querySelectorAll('input')];
+      const k = bs.filter(b => b.checked).length;
+      const tag = s.querySelector('h2 small');
+      tag.textContent = `${k}/${bs.length}`;
+      tag.classList.toggle('all', k === bs.length);
+    }
+  };
+  document.getElementById('list').addEventListener('change', e => {
+    const b = e.target;
+    if (b.checked) done[b.id] = new Date().toISOString(); else delete done[b.id];
+    save(); render();
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!Object.keys(done).length) return;
+    const btn = document.getElementById('reset');
+    if (btn.dataset.sure) {
+      done = {}; save(); boxes.forEach(b => b.checked = false); render();
+      btn.textContent = 'Clear all ticks'; delete btn.dataset.sure;
+    } else {
+      btn.dataset.sure = '1'; btn.textContent = 'Tap again to clear';
+      setTimeout(() => { btn.textContent = 'Clear all ticks'; delete btn.dataset.sure; }, 3000);
+    }
+  });
+  render();
 }
 </script>
 </body>
