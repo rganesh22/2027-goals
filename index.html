@@ -48,6 +48,10 @@ input:checked+.box svg{opacity:1;transform:scale(1)}
 input:checked~.name{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
 input:checked~.tag{opacity:.4}
 input:focus-visible+.box{outline:3px solid var(--c);outline-offset:3px}
+.focus{margin:12px 4px 4px;padding:4px 4px 6px;border-radius:16px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.focus p{margin:0;padding:12px 10px 4px;display:flex;align-items:center;gap:8px;font:700 14px/1 Inter,system-ui,sans-serif;color:var(--c)}
+.focus p svg{width:16px;height:16px}
+.focus .name{font-size:17px}
 .key{display:flex;gap:14px;margin:0 12px 10px 64px;color:var(--soft);font-size:13px;flex-wrap:wrap}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -81,17 +85,19 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
     hands: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/>',
     week: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    spark: '<path d="M12 3l2.2 6.3L20 12l-5.8 2.7L12 21l-2.2-6.3L4 12l5.8-2.7z"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
   };
   const svg = (k, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 
   // [area, colour, icon, line, goals]. A goal is [name, tag, kind]: kind picks the badge style.
   const areas = [
-    ['Languages', '#ff2e7e', 'talk', '10 to B1+, 3 to A2+', [
-      ['French', 'B1+'], ['Spanish', 'B1+'], ['Portuguese', 'B1+'], ['Welsh', 'B1+'],
+    ['Languages', '#ff2e7e', 'talk', '10 to B1+, 2 to A2+', [
+      ['Spanish', 'B1+'], ['Portuguese', 'B1+'], ['Welsh', 'B1+'],
       ['Hindi', 'B1+'], ['Urdu', 'B1+'], ['Tamil', 'B1+'], ['Telugu', 'B1+'],
       ['Kannada', 'B1+'], ['Malayalam', 'B1+'],
-      ['Persian', 'A2+'], ['Mandarin', 'A2+'], ['Vietnamese', 'A2+'],
+      // kind 'focus' puts a goal in the "New focus" group at the bottom of its area.
+      ['French', 'B1+', 'focus'], ['Vietnamese', 'A2+', 'focus'], ['Persian', 'A2+', 'focus'],
     ]],
     ['Fitness, martial arts & kitchen', '#ff6b35', 'lift', 'Stronger, leaner, better fed', [
       ['Body fat', '12%', 'target'],
@@ -145,15 +151,18 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
   document.getElementById('bar').innerHTML = areas.map(([a, c, , , g]) =>
     `<a href="#${slug(a)}" style="--c:${c};flex:${g.length}" title="${esc(a)}"><i></i></a>`).join('');
 
+  const items = (area, goals) => goals.map(([g, t, kind]) => {
+    const id = slug(area) + '--' + slug(g);
+    return `<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${tag(t, kind)}</label></li>`;
+  }).join('');
+
   document.getElementById('list').innerHTML = areas.map(([area, c, icon, line, goals]) => `
     <section id="${slug(area)}" style="--c:${c}">
       <h2><span class="ico">${svg(icon)}</span><span class="t">${esc(area)}</span><small></small></h2>
       <p class="sub">${esc(line)}</p>
-      ${area === 'Languages' ? '<div class="key"><span><i style="background:var(--b1)"></i>B1+ · 10</span><span><i style="background:var(--a2)"></i>A2+ · 3</span></div>' : ''}
-      <ul>${goals.map(([g, t, kind]) => {
-        const id = slug(area) + '--' + slug(g);
-        return `<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${tag(t, kind)}</label></li>`;
-      }).join('')}</ul>
+      ${area === 'Languages' ? '<div class="key"><span><i style="background:var(--b1)"></i>B1+ · 10</span><span><i style="background:var(--a2)"></i>A2+ · 2</span></div>' : ''}
+      <ul>${items(area, goals.filter(g => g[2] !== 'focus'))}</ul>
+      ${goals.some(g => g[2] === 'focus') ? `<div class="focus"><p>${svg('spark', 2.4)}New focus</p><ul>${items(area, goals.filter(g => g[2] === 'focus'))}</ul></div>` : ''}
     </section>`).join('');
 
   const boxes = [...document.querySelectorAll('input[type=checkbox]')];
