@@ -55,6 +55,17 @@ input:focus-visible+.box{outline:3px solid var(--c);outline-offset:3px}
 .grp{padding:14px 12px 4px;font:700 13px/1.2 Inter,system-ui,sans-serif;color:var(--c);display:flex;align-items:center;gap:10px}
 .grp::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--c) 25%,transparent)}
 .grp:first-child{padding-top:4px}
+.fold summary{display:flex;align-items:center;gap:14px;padding:12px;min-height:52px;border-radius:12px;cursor:pointer;list-style:none;transition:background .15s}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.fold summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.fold .chev{width:20px;height:20px;flex:none;color:var(--soft);transition:transform .2s}
+.fold[open] .chev{transform:rotate(180deg)}
+.fold[open] summary{margin-bottom:2px}
+.fold ul{margin:0 0 4px 22px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.box.on{background:var(--c);border-color:var(--c)}
+.box.on svg{opacity:1;transform:scale(1)}
+summary.on .name{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
 .key{display:flex;gap:14px;margin:0 12px 10px 64px;color:var(--soft);font-size:13px;flex-wrap:wrap}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -137,7 +148,7 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
       ['Volume 3', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
       ['Volume 4', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
       ['Volume 5', 'Tamil', '', 'Ponniyin Selvan · Nila Comics'],
-    ]],
+    ], 'Read 12 books'],  // a 6th item folds the area into one goal row that opens to show its list
     ['Content', '#a3e635', 'play', 'Short ones and long ones', [
       ['Short videos', '30', 'big'],
       ['Long videos', '10', 'big'],
@@ -163,8 +174,8 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
     return `<span class="tag">${I[kind] ? svg(kind, 2.4) : ''}${esc(t)}</span>`;
   };
 
-  document.getElementById('bar').innerHTML = areas.map(([a, c, , , g]) =>
-    `<a href="#${slug(a)}" style="--c:${c};flex:${g.length}" title="${esc(a)}"><i></i></a>`).join('');
+  document.getElementById('bar').innerHTML = areas.map(([a, c, , , g, fold]) =>
+    `<a href="#${slug(a)}" style="--c:${c};flex:${fold ? 1 : g.length}" title="${esc(a)}"><i></i></a>`).join('');
 
   const items = (area, goals) => goals.map(([g, t, kind, grp], i) => {
     const id = slug(area) + '--' + (grp ? slug(grp) + '--' : '') + slug(g);
@@ -172,7 +183,15 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
     return `${head}<li><label><input type="checkbox" id="${id}"${done[id] ? ' checked' : ''}><span class="box">${tick}</span><span class="name">${esc(g)}</span>${tag(t, kind)}</label></li>`;
   }).join('');
 
-  document.getElementById('list').innerHTML = areas.map(([area, c, icon, line, goals]) => `
+  const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  document.getElementById('list').innerHTML = areas.map(([area, c, icon, line, goals, fold]) => fold ? `
+    <section id="${slug(area)}" style="--c:${c}" data-fold>
+      <h2><span class="ico">${svg(icon)}</span><span class="t">${esc(area)}</span><small></small></h2>
+      <p class="sub">${esc(line)}</p>
+      <details class="fold"><summary><span class="box">${tick}</span><span class="name">${esc(fold)}</span><span class="tag big"></span>${chev}</summary>
+        <ul>${items(area, goals)}</ul>
+      </details>
+    </section>` : `
     <section id="${slug(area)}" style="--c:${c}">
       <h2><span class="ico">${svg(icon)}</span><span class="t">${esc(area)}</span><small></small></h2>
       <p class="sub">${esc(line)}</p>
@@ -183,18 +202,28 @@ footer button{font:inherit;color:var(--soft);background:none;border:0;text-decor
 
   const boxes = [...document.querySelectorAll('input[type=checkbox]')];
   const segs = [...document.querySelectorAll('#bar a i')];
+  // A folded area counts as one goal, done once every item in it is ticked.
   const render = () => {
-    const n = boxes.filter(b => b.checked).length;
-    document.getElementById('count').textContent = `${n}/${boxes.length}`;
-    document.getElementById('pct').textContent = n === boxes.length ? 'all done. Legend.' : `done · ${Math.round(n / boxes.length * 100)}%`;
+    let n = 0, total = 0;
     document.querySelectorAll('section').forEach((s, i) => {
       const bs = [...s.querySelectorAll('input')];
       const k = bs.filter(b => b.checked).length;
+      const all = k === bs.length;
+      const fold = s.hasAttribute('data-fold');
+      const units = fold ? 1 : bs.length, got = fold ? +all : k;
+      n += got; total += units;
       const t = s.querySelector('h2 small');
-      t.textContent = `${k}/${bs.length}`;
-      t.classList.toggle('all', k === bs.length);
+      t.textContent = `${got}/${units}`;
+      t.classList.toggle('all', all);
+      if (fold) {
+        s.querySelector('summary .tag').textContent = `${k}/${bs.length}`;
+        s.querySelector('summary .box').classList.toggle('on', all);
+        s.querySelector('summary').classList.toggle('on', all);
+      }
       segs[i].style.width = (k / bs.length * 100) + '%';
     });
+    document.getElementById('count').textContent = `${n}/${total}`;
+    document.getElementById('pct').textContent = n === total ? 'all done. Legend.' : `done · ${Math.round(n / total * 100)}%`;
   };
   document.getElementById('list').addEventListener('change', e => {
     const b = e.target;
